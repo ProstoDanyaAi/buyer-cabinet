@@ -11,21 +11,18 @@ export function RequestHeader({ snapshot }: RequestHeaderProps) {
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">
-          Заявка {snapshot.number}
+          Заявка № {snapshot.number}
         </h1>
         <Badge variant="secondary">Личный кабинет покупателя</Badge>
       </div>
       <p className="text-sm text-muted-foreground">
-        Создана {formatDateTimeRu(snapshot.createdAt)} · ваш менеджер{" "}
-        <span className="text-foreground">{snapshot.managerName}</span> (
-        <a
-          className="text-foreground underline-offset-4 hover:underline"
-          href={`mailto:${snapshot.managerEmail}`}
-        >
-          {snapshot.managerEmail}
-        </a>
-        )
+        Зарегистрирована {formatDateTimeRu(snapshot.createdAt)}
       </p>
+      {snapshot.processingNote ? (
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          {snapshot.processingNote}
+        </p>
+      ) : null}
     </div>
   )
 }

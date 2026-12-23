@@ -18,30 +18,36 @@ export function InvoiceDownload({ snapshot }: InvoiceDownloadProps) {
   const href = buildInvoiceDownloadUrl(snapshot)
 
   return (
-    <Button
-      type="button"
-      disabled={!enabled || !href}
-      onClick={() => {
-        if (!href) {
-          toast.message("Счёт ещё не готов", {
-            description: "Документ появится после согласования позиций.",
+    <div className="flex flex-col gap-2 lg:items-end">
+      <Button
+        type="button"
+        disabled={!enabled || !href}
+        onClick={() => {
+          if (!href) {
+            toast.message("Счёт ещё не готов", {
+              description: "Документ появится после согласования позиций.",
+            })
+            return
+          }
+          const link = document.createElement("a")
+          link.href = href
+          link.download = snapshot.invoiceFileName
+          link.rel = "noopener"
+          document.body.append(link)
+          link.click()
+          link.remove()
+          toast.success("Счёт скачивается", {
+            description: `${snapshot.invoiceNumber} · ${snapshot.invoiceFileName}`,
           })
-          return
-        }
-        const link = document.createElement("a")
-        link.href = href
-        link.download = snapshot.invoiceFileName
-        link.rel = "noopener"
-        document.body.append(link)
-        link.click()
-        link.remove()
-        toast.success("Счёт скачивается", {
-          description: snapshot.invoiceFileName,
-        })
-      }}
-    >
-      <FileDownIcon data-icon="inline-start" />
-      Скачать счёт (PDF)
-    </Button>
+        }}
+      >
+        <FileDownIcon data-icon="inline-start" />
+        Скачать счёт (PDF)
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        Счёт {snapshot.invoiceNumber}
+        {snapshot.invoiceTrainingNote ? " · учебный документ" : null}
+      </p>
+    </div>
   )
 }

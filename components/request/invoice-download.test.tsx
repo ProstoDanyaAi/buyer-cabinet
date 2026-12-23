@@ -40,7 +40,7 @@ describe("InvoiceDownload", () => {
     await user.click(screen.getByRole("button", { name: /скачать счёт/i }))
 
     expect(createElement).toHaveBeenCalledWith("a")
-    expect(link.getAttribute("href")).toContain("schet-ZR-2025-1847.pdf")
+    expect(link.getAttribute("href")).toContain("invoice-demo.pdf")
     expect(click).toHaveBeenCalled()
     expect(remove).toHaveBeenCalled()
 

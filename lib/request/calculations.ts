@@ -1,6 +1,7 @@
 import type { LineItem } from "@/lib/domain/types"
+import { TRAINING_TOTAL_RUB } from "@/lib/data/training-order"
 
-export const EXPECTED_PRICED_TOTAL = 131_786
+export const EXPECTED_PRICED_TOTAL = TRAINING_TOTAL_RUB
 
 export function isPricedLine(item: LineItem) {
   return item.status === "matched" && item.lineTotal != null

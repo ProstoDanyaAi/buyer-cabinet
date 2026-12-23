@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { BASE_LINE_ITEMS } from "@/lib/data/base-line-items"
+import { mapTrainingLineItems } from "@/lib/data/training-order"
 import {
   EXPECTED_PRICED_TOTAL,
   countMatchedLines,
@@ -8,15 +8,18 @@ import {
 } from "@/lib/request/calculations"
 
 describe("sumPricedLines", () => {
-  it("sums only matched lines with totals", () => {
-    expect(sumPricedLines(BASE_LINE_ITEMS)).toBe(EXPECTED_PRICED_TOTAL)
+  it("matches training order total for evaluated lines", () => {
+    const items = mapTrainingLineItems()
+    expect(sumPricedLines(items)).toBe(EXPECTED_PRICED_TOTAL)
+    expect(EXPECTED_PRICED_TOTAL).toBe(131_786)
   })
 })
 
 describe("line counters", () => {
-  it("counts matched and pending lines in the primary fixture", () => {
-    expect(countMatchedLines(BASE_LINE_ITEMS)).toBe(9)
-    expect(countPendingLines(BASE_LINE_ITEMS)).toBe(1)
-    expect(BASE_LINE_ITEMS).toHaveLength(10)
+  it("reflects nine matched and one pending in materials", () => {
+    const items = mapTrainingLineItems()
+    expect(countMatchedLines(items)).toBe(9)
+    expect(countPendingLines(items)).toBe(1)
+    expect(items).toHaveLength(10)
   })
 })

@@ -112,7 +112,9 @@ function LineRequestedCell({ item }: { item: LineItem }) {
     <div className="flex flex-col gap-1">
       <p className="text-xs text-muted-foreground">Ваша заявка</p>
       <p className="font-medium text-pretty">{item.requestedName}</p>
-      <p className="text-xs text-muted-foreground">{item.requestedSku}</p>
+      {item.requestedSku ? (
+        <p className="text-xs text-muted-foreground">{item.requestedSku}</p>
+      ) : null}
     </div>
   )
 }

@@ -19,9 +19,9 @@ export type BuyerProfile = {
   inn: string
   kpp: string
   legalAddress: string
-  contactName: string
+  contactName?: string
   contactEmail: string
-  contactPhone: string
+  contactPhone?: string
 }
 
 export type ProcessingStageId =
@@ -59,11 +59,13 @@ export type RequestSnapshot = {
   buyer: BuyerProfile
   payerSameAsBuyer: boolean
   payerNote?: string
-  managerName: string
-  managerEmail: string
+  trainingPayerNote?: string
+  processingNote?: string
   processingStage: ProcessingStageId
   paymentStage: PaymentStageId
   customerAction: CustomerActionKind
+  invoiceNumber: string
+  invoiceTrainingNote?: string
   invoiceFileName: string
   invoiceAvailable: boolean
   lineItems: LineItem[]

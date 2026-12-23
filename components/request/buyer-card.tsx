@@ -52,8 +52,13 @@ function ContactBlock({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <p className="text-muted-foreground">Контактное лицо</p>
-      <p className="font-medium">{buyer.contactName}</p>
+      {buyer.contactName ? (
+        <>
+          <p className="text-muted-foreground">Контакт</p>
+          <p className="font-medium">{buyer.contactName}</p>
+        </>
+      ) : null}
+      <p className="text-muted-foreground">E-mail</p>
       <p>
         <a
           className="underline-offset-4 hover:underline"
@@ -62,14 +67,16 @@ function ContactBlock({
           {buyer.contactEmail}
         </a>
       </p>
-      <p>
-        <a
-          className="underline-offset-4 hover:underline"
-          href={`tel:${buyer.contactPhone.replace(/\s|\(|\)|-/g, "")}`}
-        >
-          {buyer.contactPhone}
-        </a>
-      </p>
+      {buyer.contactPhone ? (
+        <p>
+          <a
+            className="underline-offset-4 hover:underline"
+            href={`tel:${buyer.contactPhone.replace(/\s|\(|\)|-/g, "")}`}
+          >
+            {buyer.contactPhone}
+          </a>
+        </p>
+      ) : null}
     </div>
   )
 }

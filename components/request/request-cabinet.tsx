@@ -4,6 +4,7 @@ import { InvoiceDownload } from "@/components/request/invoice-download"
 import { LineItemsSection } from "@/components/request/line-items-section"
 import { OrderSummary } from "@/components/request/order-summary"
 import { RequestHeader } from "@/components/request/request-header"
+import { TrainingNotice } from "@/components/request/training-notice"
 import { ScenarioSwitcher } from "@/components/request/scenario-switcher"
 import { StatusTrack } from "@/components/request/status-track"
 import type { DemoScenario } from "@/lib/domain/types"
@@ -38,6 +39,7 @@ export function RequestCabinet({ scenario }: RequestCabinetProps) {
         </p>
       </header>
 
+      <TrainingNotice snapshot={snapshot} />
       <CustomerActionAlert kind={snapshot.customerAction} />
 
       <div className="grid gap-6 lg:grid-cols-2">

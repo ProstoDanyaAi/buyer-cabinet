@@ -29,7 +29,7 @@ describe("buildInvoiceDownloadUrl", () => {
       invoicePublicPath(snapshot),
     )
     expect(buildInvoiceDownloadUrl(snapshot)).toBe(
-      "/invoices/schet-ZR-2025-1847.pdf",
+      "/invoices/invoice-demo.pdf",
     )
   })
 })
