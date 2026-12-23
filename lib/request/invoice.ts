@@ -1,7 +1,11 @@
 import type { RequestSnapshot } from "@/lib/domain/types"
 
+function assetPrefix() {
+  return process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+}
+
 export function invoicePublicPath(snapshot: RequestSnapshot) {
-  return `/invoices/${snapshot.invoiceFileName}`
+  return `${assetPrefix()}/invoices/${snapshot.invoiceFileName}`
 }
 
 export function canDownloadInvoice(snapshot: RequestSnapshot) {

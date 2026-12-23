@@ -1,13 +1,10 @@
-import { RequestCabinet } from "@/components/request/request-cabinet"
-import { resolveScenarioFromSearchParams } from "@/lib/request/scenario-params"
+import { RequestPage } from "@/app/request-page"
+import { Suspense } from "react"
 
-type PageProps = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}
-
-export default async function Page({ searchParams }: PageProps) {
-  const params = await searchParams
-  const scenario = resolveScenarioFromSearchParams(params)
-
-  return <RequestCabinet scenario={scenario} />
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <RequestPage />
+    </Suspense>
+  )
 }
