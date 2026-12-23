@@ -1,4 +1,4 @@
 :HL["/buyer-cabinet/_next/static/chunks/1h1mkh_zp8hty.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"L-vdTNFy_A6hBHa7izO7v","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xiN3l5rGsEeLYkocB77tR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
