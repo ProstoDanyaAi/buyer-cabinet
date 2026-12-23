@@ -4,11 +4,10 @@
 
 ## Демо
 
-После публикации актуальная HTTPS-ссылка появится здесь:
+- **Приложение:** https://prostodanyaai.github.io/buyer-cabinet/
+- **Основной сценарий (9/10):** https://prostodanyaai.github.io/buyer-cabinet/?scenario=sourcing_partial
 
-- **Приложение:** см. релиз / описание репозитория (деплой через Vercel, см. ниже).
-
-Переключение сценариев для проверки: параметр `?scenario=` в URL (`sourcing_partial`, `proposal_review`, `awaiting_payment`, `paid`, `just_received`).
+Переключение состояний: параметр `?scenario=` (`sourcing_partial`, `proposal_review`, `awaiting_payment`, `paid`, `just_received`) или селект на странице.
 
 ## Репозиторий
 
@@ -58,17 +57,19 @@ docker build -t buyer-cabinet .
 docker run --rm -p 3000:3000 buyer-cabinet
 ```
 
-## Публикация (Vercel)
+## Публикация (GitHub Pages)
 
-1. Импортируйте репозиторий на [vercel.com](https://vercel.com) (Framework Preset: Next.js).
-2. Build Command: `pnpm build`, Install Command: `pnpm install`.
-3. После деплоя демо доступно по `https://<project>.vercel.app` без авторизации.
-
-Локально (при наличии Vercel CLI и входа в аккаунт):
+Статический экспорт Next.js, ветка `gh-pages`:
 
 ```bash
-pnpm dlx vercel --prod
+pnpm install
+pnpm run build:pages
+pnpm dlx gh-pages -d out
 ```
+
+В настройках репозитория: **Pages → Source → Deploy from branch → `gh-pages` / root**.
+
+Альтернатива — Vercel/Netlify с `pnpm build` (без `GITHUB_PAGES` и `NEXT_PUBLIC_BASE_PATH`).
 
 ## Сценарий и статусы
 
